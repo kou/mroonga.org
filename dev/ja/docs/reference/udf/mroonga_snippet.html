@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>5.5.6. mroonga_snippet() &#8212; Mroonga v16.19 documentation</title>
+    <title>5.5.7. mroonga_snippet() &#8212; Mroonga v16.19 documentation</title>
   
   
   
@@ -70,8 +70,8 @@
     <link rel="icon" href="../../_static/favicon.ico"/>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="検索" href="../../search.html" />
-    <link rel="next" title="5.5.7. mroonga_snippet_html()" href="mroonga_snippet_html.html" />
-    <link rel="prev" title="5.5.5. mroonga_normalize()" href="mroonga_normalize.html" />
+    <link rel="next" title="5.5.8. mroonga_snippet_html()" href="mroonga_snippet_html.html" />
+    <link rel="prev" title="5.5.6. mroonga_query_expand()" href="mroonga_query_expand.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="ja"/>
@@ -386,8 +386,9 @@
 <li class="toctree-l2"><a class="reference internal" href="mroonga_highlight_html.html">5.5.3. <code class="docutils literal notranslate"><span class="pre">mroonga_highlight_html()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="mroonga_last_insert_grn_id.html">5.5.4. <code class="docutils literal notranslate"><span class="pre">mroonga_last_insert_grn_id()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="mroonga_normalize.html">5.5.5. <code class="docutils literal notranslate"><span class="pre">mroonga_normalize()</span></code></a></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">5.5.6. <code class="docutils literal notranslate"><span class="pre">mroonga_snippet()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="mroonga_snippet_html.html">5.5.7. <code class="docutils literal notranslate"><span class="pre">mroonga_snippet_html()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="mroonga_query_expand.html">5.5.6. <code class="docutils literal notranslate"><span class="pre">mroonga_query_expand()</span></code></a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">5.5.7. <code class="docutils literal notranslate"><span class="pre">mroonga_snippet()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="mroonga_snippet_html.html">5.5.8. <code class="docutils literal notranslate"><span class="pre">mroonga_snippet_html()</span></code></a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../limitations.html">5.6. 制限事項</a></li>
@@ -442,7 +443,7 @@
     
     <li class="breadcrumb-item"><a href="../udf.html" class="nav-link"><span class="section-number">5.5. </span>UDF (ユーザ定義関数)</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">5.5.6. </span><code class="docutils literal notranslate"><span class="pre">mroonga_snippet()</span></code></span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">5.5.7. </span><code class="docutils literal notranslate"><span class="pre">mroonga_snippet()</span></code></span></li>
   </ul>
 </nav>
 </div>
@@ -460,16 +461,16 @@
                 <article class="bd-article">
                   
   <section id="mroonga-snippet">
-<h1><span class="section-number">5.5.6. </span><code class="docutils literal notranslate"><span class="pre">mroonga_snippet()</span></code><a class="headerlink" href="#mroonga-snippet" title="Link to this heading">#</a></h1>
+<h1><span class="section-number">5.5.7. </span><code class="docutils literal notranslate"><span class="pre">mroonga_snippet()</span></code><a class="headerlink" href="#mroonga-snippet" title="Link to this heading">#</a></h1>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 2.07.</span></p>
 </div>
 <section id="summary">
-<h2><span class="section-number">5.5.6.1. </span>概要<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">5.5.7.1. </span>概要<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">mroonga_snippet()</span></code> UDFは文脈付き索引を取得する機能を提供します。</p>
 </section>
 <section id="syntax">
-<h2><span class="section-number">5.5.6.2. </span>構文<a class="headerlink" href="#syntax" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">5.5.7.2. </span>構文<a class="headerlink" href="#syntax" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">mroonga_snippet()</span></code> には必須引数と省略可能引数とがあります。:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mroonga_snippet</span><span class="p">(</span><span class="n">document</span><span class="p">,</span>
                 <span class="n">max_length</span><span class="p">,</span>
@@ -486,7 +487,7 @@
 </div>
 </section>
 <section id="usage">
-<h2><span class="section-number">5.5.6.3. </span>使いかた<a class="headerlink" href="#usage" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">5.5.7.3. </span>使いかた<a class="headerlink" href="#usage" title="Link to this heading">#</a></h2>
 <p>キーワードと周辺のテキストを検索結果として取得したいことがあります。</p>
 <p>スニペットは「キーワードと関連するテキスト」という意味です。「文脈付き索引」ともいいます。</p>
 <p><code class="docutils literal notranslate"><span class="pre">mroonga_snippet()</span></code> 関数は検索結果からスニペットを取得する方法を提供します。</p>
@@ -548,65 +549,65 @@
 <p>The keyword 'fulltext' and associated keyword 'MySQL' and 'search' has been extracted.</p>
 </section>
 <section id="parameters">
-<h2><span class="section-number">5.5.6.4. </span>引数<a class="headerlink" href="#parameters" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">5.5.7.4. </span>引数<a class="headerlink" href="#parameters" title="Link to this heading">#</a></h2>
 <section id="required-parameters">
-<h3><span class="section-number">5.5.6.4.1. </span>必須引数<a class="headerlink" href="#required-parameters" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">5.5.7.4.1. </span>必須引数<a class="headerlink" href="#required-parameters" title="Link to this heading">#</a></h3>
 <p>多くの必須引数があります。</p>
 <section id="document">
-<h4><span class="section-number">5.5.6.4.1.1. </span><code class="docutils literal notranslate"><span class="pre">document</span></code><a class="headerlink" href="#document" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">5.5.7.4.1.1. </span><code class="docutils literal notranslate"><span class="pre">document</span></code><a class="headerlink" href="#document" title="Link to this heading">#</a></h4>
 <p>カラム名もしくは文字列が必要です。</p>
 </section>
 <section id="max-length">
-<h4><span class="section-number">5.5.6.4.1.2. </span><code class="docutils literal notranslate"><span class="pre">max_length</span></code><a class="headerlink" href="#max-length" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">5.5.7.4.1.2. </span><code class="docutils literal notranslate"><span class="pre">max_length</span></code><a class="headerlink" href="#max-length" title="Link to this heading">#</a></h4>
 <p>スニペットの最大長(バイト単位)が必要です。</p>
 </section>
 <section id="max-count">
-<h4><span class="section-number">5.5.6.4.1.3. </span><code class="docutils literal notranslate"><span class="pre">max_count</span></code><a class="headerlink" href="#max-count" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">5.5.7.4.1.3. </span><code class="docutils literal notranslate"><span class="pre">max_count</span></code><a class="headerlink" href="#max-count" title="Link to this heading">#</a></h4>
 <p>スニペットの最大要素数Nが必要です。</p>
 </section>
 <section id="encoding">
-<h4><span class="section-number">5.5.6.4.1.4. </span><code class="docutils literal notranslate"><span class="pre">encoding</span></code><a class="headerlink" href="#encoding" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">5.5.7.4.1.4. </span><code class="docutils literal notranslate"><span class="pre">encoding</span></code><a class="headerlink" href="#encoding" title="Link to this heading">#</a></h4>
 <p>文書のエンコーティング(照合順序)を指定します。エンコーディングとして
 'ascii_general_ci'や'cp932_japanese_ci'、'eucjpms_japanese_ci'などが指
 定できます。</p>
 </section>
 <section id="skip-leading-spaces">
-<h4><span class="section-number">5.5.6.4.1.5. </span><code class="docutils literal notranslate"><span class="pre">skip_leading_spaces</span></code><a class="headerlink" href="#skip-leading-spaces" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">5.5.7.4.1.5. </span><code class="docutils literal notranslate"><span class="pre">skip_leading_spaces</span></code><a class="headerlink" href="#skip-leading-spaces" title="Link to this heading">#</a></h4>
 <p>先頭の空白を無視するかを指定します。1なら無視し、0なら無視しません。</p>
 </section>
 <section id="html-escape">
-<h4><span class="section-number">5.5.6.4.1.6. </span><code class="docutils literal notranslate"><span class="pre">html_escape</span></code><a class="headerlink" href="#html-escape" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">5.5.7.4.1.6. </span><code class="docutils literal notranslate"><span class="pre">html_escape</span></code><a class="headerlink" href="#html-escape" title="Link to this heading">#</a></h4>
 <p>HTMLのエスケープを行うかを指定します。1ならエスケープし、0ならそのまま
 出力します。</p>
 </section>
 <section id="prefix">
-<h4><span class="section-number">5.5.6.4.1.7. </span><code class="docutils literal notranslate"><span class="pre">prefix</span></code><a class="headerlink" href="#prefix" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">5.5.7.4.1.7. </span><code class="docutils literal notranslate"><span class="pre">prefix</span></code><a class="headerlink" href="#prefix" title="Link to this heading">#</a></h4>
 <p>スニペットの開始テキストを指定します。</p>
 </section>
 <section id="suffix">
-<h4><span class="section-number">5.5.6.4.1.8. </span><code class="docutils literal notranslate"><span class="pre">suffix</span></code><a class="headerlink" href="#suffix" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">5.5.7.4.1.8. </span><code class="docutils literal notranslate"><span class="pre">suffix</span></code><a class="headerlink" href="#suffix" title="Link to this heading">#</a></h4>
 <p>スニペットの終了テキストを指定します。</p>
 </section>
 </section>
 <section id="optional-parameters">
-<h3><span class="section-number">5.5.6.4.2. </span>省略可能引数<a class="headerlink" href="#optional-parameters" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">5.5.7.4.2. </span>省略可能引数<a class="headerlink" href="#optional-parameters" title="Link to this heading">#</a></h3>
 <p>省略可能な引数として <code class="docutils literal notranslate"><span class="pre">wordN</span></code> と開始テキスト、終了テキストがあります。</p>
 <section id="wordn">
-<h4><span class="section-number">5.5.6.4.2.1. </span><code class="docutils literal notranslate"><span class="pre">wordN</span></code><a class="headerlink" href="#wordn" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">5.5.7.4.2.1. </span><code class="docutils literal notranslate"><span class="pre">wordN</span></code><a class="headerlink" href="#wordn" title="Link to this heading">#</a></h4>
 <p>任意の単語指定します。</p>
 </section>
 <section id="wordn-prefix">
-<h4><span class="section-number">5.5.6.4.2.2. </span><code class="docutils literal notranslate"><span class="pre">wordN_prefix</span></code><a class="headerlink" href="#wordn-prefix" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">5.5.7.4.2.2. </span><code class="docutils literal notranslate"><span class="pre">wordN_prefix</span></code><a class="headerlink" href="#wordn-prefix" title="Link to this heading">#</a></h4>
 <p>N番目の単語の開始テキストを指定します。</p>
 </section>
 <section id="wordn-suffix">
-<h4><span class="section-number">5.5.6.4.2.3. </span><code class="docutils literal notranslate"><span class="pre">wordN_suffix</span></code><a class="headerlink" href="#wordn-suffix" title="Link to this heading">#</a></h4>
+<h4><span class="section-number">5.5.7.4.2.3. </span><code class="docutils literal notranslate"><span class="pre">wordN_suffix</span></code><a class="headerlink" href="#wordn-suffix" title="Link to this heading">#</a></h4>
 <p>N番目の単語の終了テキストを指定します。</p>
 </section>
 </section>
 </section>
 <section id="return-value">
-<h2><span class="section-number">5.5.6.5. </span>返り値<a class="headerlink" href="#return-value" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">5.5.7.5. </span>返り値<a class="headerlink" href="#return-value" title="Link to this heading">#</a></h2>
 <p>スニペット文字列を返します。</p>
 </section>
 </section>
@@ -622,12 +623,12 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="mroonga_normalize.html"
+       href="mroonga_query_expand.html"
        title="前のページ">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">前へ</p>
-        <p class="prev-next-title"><span class="section-number">5.5.5. </span><code class="docutils literal notranslate"><span class="pre">mroonga_normalize()</span></code></p>
+        <p class="prev-next-title"><span class="section-number">5.5.6. </span><code class="docutils literal notranslate"><span class="pre">mroonga_query_expand()</span></code></p>
       </div>
     </a>
     <a class="right-next"
@@ -635,7 +636,7 @@
        title="次ページ">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">次へ</p>
-        <p class="prev-next-title"><span class="section-number">5.5.7. </span><code class="docutils literal notranslate"><span class="pre">mroonga_snippet_html()</span></code></p>
+        <p class="prev-next-title"><span class="section-number">5.5.8. </span><code class="docutils literal notranslate"><span class="pre">mroonga_snippet_html()</span></code></p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -658,30 +659,30 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">5.5.6.1. 概要</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#syntax">5.5.6.2. 構文</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage">5.5.6.3. 使いかた</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parameters">5.5.6.4. 引数</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#required-parameters">5.5.6.4.1. 必須引数</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#document">5.5.6.4.1.1. <code class="docutils literal notranslate"><span class="pre">document</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#max-length">5.5.6.4.1.2. <code class="docutils literal notranslate"><span class="pre">max_length</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#max-count">5.5.6.4.1.3. <code class="docutils literal notranslate"><span class="pre">max_count</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#encoding">5.5.6.4.1.4. <code class="docutils literal notranslate"><span class="pre">encoding</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#skip-leading-spaces">5.5.6.4.1.5. <code class="docutils literal notranslate"><span class="pre">skip_leading_spaces</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#html-escape">5.5.6.4.1.6. <code class="docutils literal notranslate"><span class="pre">html_escape</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#prefix">5.5.6.4.1.7. <code class="docutils literal notranslate"><span class="pre">prefix</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#suffix">5.5.6.4.1.8. <code class="docutils literal notranslate"><span class="pre">suffix</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">5.5.7.1. 概要</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#syntax">5.5.7.2. 構文</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage">5.5.7.3. 使いかた</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parameters">5.5.7.4. 引数</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#required-parameters">5.5.7.4.1. 必須引数</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#document">5.5.7.4.1.1. <code class="docutils literal notranslate"><span class="pre">document</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#max-length">5.5.7.4.1.2. <code class="docutils literal notranslate"><span class="pre">max_length</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#max-count">5.5.7.4.1.3. <code class="docutils literal notranslate"><span class="pre">max_count</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#encoding">5.5.7.4.1.4. <code class="docutils literal notranslate"><span class="pre">encoding</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#skip-leading-spaces">5.5.7.4.1.5. <code class="docutils literal notranslate"><span class="pre">skip_leading_spaces</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#html-escape">5.5.7.4.1.6. <code class="docutils literal notranslate"><span class="pre">html_escape</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#prefix">5.5.7.4.1.7. <code class="docutils literal notranslate"><span class="pre">prefix</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#suffix">5.5.7.4.1.8. <code class="docutils literal notranslate"><span class="pre">suffix</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-parameters">5.5.6.4.2. 省略可能引数</a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#wordn">5.5.6.4.2.1. <code class="docutils literal notranslate"><span class="pre">wordN</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#wordn-prefix">5.5.6.4.2.2. <code class="docutils literal notranslate"><span class="pre">wordN_prefix</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#wordn-suffix">5.5.6.4.2.3. <code class="docutils literal notranslate"><span class="pre">wordN_suffix</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-parameters">5.5.7.4.2. 省略可能引数</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#wordn">5.5.7.4.2.1. <code class="docutils literal notranslate"><span class="pre">wordN</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#wordn-prefix">5.5.7.4.2.2. <code class="docutils literal notranslate"><span class="pre">wordN_prefix</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#wordn-suffix">5.5.7.4.2.3. <code class="docutils literal notranslate"><span class="pre">wordN_suffix</span></code></a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#return-value">5.5.6.5. 返り値</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#return-value">5.5.7.5. 返り値</a></li>
 </ul>
   </nav></div>
 
@@ -710,7 +711,7 @@
 
   <p class="copyright">
     
-      © Copyright 2009-2026, Mroonga Project.
+      © Copyright 2009-2027, Mroonga Project.
       <br/>
     
   </p>

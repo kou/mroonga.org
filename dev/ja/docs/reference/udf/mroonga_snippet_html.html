@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>5.5.7. mroonga_snippet_html() &#8212; Mroonga v16.19 documentation</title>
+    <title>5.5.8. mroonga_snippet_html() &#8212; Mroonga v16.19 documentation</title>
   
   
   
@@ -71,7 +71,7 @@
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="検索" href="../../search.html" />
     <link rel="next" title="5.6. 制限事項" href="../limitations.html" />
-    <link rel="prev" title="5.5.6. mroonga_snippet()" href="mroonga_snippet.html" />
+    <link rel="prev" title="5.5.7. mroonga_snippet()" href="mroonga_snippet.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="ja"/>
@@ -386,8 +386,9 @@
 <li class="toctree-l2"><a class="reference internal" href="mroonga_highlight_html.html">5.5.3. <code class="docutils literal notranslate"><span class="pre">mroonga_highlight_html()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="mroonga_last_insert_grn_id.html">5.5.4. <code class="docutils literal notranslate"><span class="pre">mroonga_last_insert_grn_id()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="mroonga_normalize.html">5.5.5. <code class="docutils literal notranslate"><span class="pre">mroonga_normalize()</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="mroonga_snippet.html">5.5.6. <code class="docutils literal notranslate"><span class="pre">mroonga_snippet()</span></code></a></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">5.5.7. <code class="docutils literal notranslate"><span class="pre">mroonga_snippet_html()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="mroonga_query_expand.html">5.5.6. <code class="docutils literal notranslate"><span class="pre">mroonga_query_expand()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="mroonga_snippet.html">5.5.7. <code class="docutils literal notranslate"><span class="pre">mroonga_snippet()</span></code></a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">5.5.8. <code class="docutils literal notranslate"><span class="pre">mroonga_snippet_html()</span></code></a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../limitations.html">5.6. 制限事項</a></li>
@@ -442,7 +443,7 @@
     
     <li class="breadcrumb-item"><a href="../udf.html" class="nav-link"><span class="section-number">5.5. </span>UDF (ユーザ定義関数)</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">5.5.7. </span><code class="docutils literal notranslate"><span class="pre">mroonga_snippet_html()</span></code></span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><span class="section-number">5.5.8. </span><code class="docutils literal notranslate"><span class="pre">mroonga_snippet_html()</span></code></span></li>
   </ul>
 </nav>
 </div>
@@ -460,36 +461,36 @@
                 <article class="bd-article">
                   
   <section id="mroonga-snippet-html">
-<h1><span class="section-number">5.5.7. </span><code class="docutils literal notranslate"><span class="pre">mroonga_snippet_html()</span></code><a class="headerlink" href="#mroonga-snippet-html" title="Link to this heading">#</a></h1>
+<h1><span class="section-number">5.5.8. </span><code class="docutils literal notranslate"><span class="pre">mroonga_snippet_html()</span></code><a class="headerlink" href="#mroonga-snippet-html" title="Link to this heading">#</a></h1>
 <div class="versionadded">
 <p><span class="versionmodified added">Added in version 5.09.</span></p>
 </div>
 <section id="summary">
-<h2><span class="section-number">5.5.7.1. </span>概要<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">5.5.8.1. </span>概要<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">mroonga_snippet_html()</span></code> UDFは、コンテキスト内のキーワードをハイライトする機能を提供します。</p>
 </section>
 <section id="syntax">
-<h2><span class="section-number">5.5.7.2. </span>構文<a class="headerlink" href="#syntax" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">5.5.8.2. </span>構文<a class="headerlink" href="#syntax" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">mroonga_snippet_html()</span></code> には必須引数と省略可能引数とがあります:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mroonga_snippet_html</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">key_word</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
 <section id="usage">
-<h2><span class="section-number">5.5.7.3. </span>使い方<a class="headerlink" href="#usage" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">5.5.8.3. </span>使い方<a class="headerlink" href="#usage" title="Link to this heading">#</a></h2>
 </section>
 <section id="parameters">
-<h2><span class="section-number">5.5.7.4. </span>引数<a class="headerlink" href="#parameters" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">5.5.8.4. </span>引数<a class="headerlink" href="#parameters" title="Link to this heading">#</a></h2>
 <section id="required-parameters">
-<h3><span class="section-number">5.5.7.4.1. </span>必須引数<a class="headerlink" href="#required-parameters" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">5.5.8.4.1. </span>必須引数<a class="headerlink" href="#required-parameters" title="Link to this heading">#</a></h3>
 <p>多くの必須引数があります。</p>
 </section>
 <section id="optional-parameters">
-<h3><span class="section-number">5.5.7.4.2. </span>省略可能引数<a class="headerlink" href="#optional-parameters" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">5.5.8.4.2. </span>省略可能引数<a class="headerlink" href="#optional-parameters" title="Link to this heading">#</a></h3>
 </section>
 </section>
 <section id="return-value">
-<h2><span class="section-number">5.5.7.5. </span>返り値<a class="headerlink" href="#return-value" title="Link to this heading">#</a></h2>
+<h2><span class="section-number">5.5.8.5. </span>返り値<a class="headerlink" href="#return-value" title="Link to this heading">#</a></h2>
 <p>スニペット文字列を返します。</p>
 </section>
 </section>
@@ -510,7 +511,7 @@
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">前へ</p>
-        <p class="prev-next-title"><span class="section-number">5.5.6. </span><code class="docutils literal notranslate"><span class="pre">mroonga_snippet()</span></code></p>
+        <p class="prev-next-title"><span class="section-number">5.5.7. </span><code class="docutils literal notranslate"><span class="pre">mroonga_snippet()</span></code></p>
       </div>
     </a>
     <a class="right-next"
@@ -541,15 +542,15 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">5.5.7.1. 概要</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#syntax">5.5.7.2. 構文</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage">5.5.7.3. 使い方</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parameters">5.5.7.4. 引数</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#required-parameters">5.5.7.4.1. 必須引数</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-parameters">5.5.7.4.2. 省略可能引数</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">5.5.8.1. 概要</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#syntax">5.5.8.2. 構文</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#usage">5.5.8.3. 使い方</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parameters">5.5.8.4. 引数</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#required-parameters">5.5.8.4.1. 必須引数</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-parameters">5.5.8.4.2. 省略可能引数</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#return-value">5.5.7.5. 返り値</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#return-value">5.5.8.5. 返り値</a></li>
 </ul>
   </nav></div>
 
@@ -578,7 +579,7 @@
 
   <p class="copyright">
     
-      © Copyright 2009-2026, Mroonga Project.
+      © Copyright 2009-2027, Mroonga Project.
       <br/>
     
   </p>
