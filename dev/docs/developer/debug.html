@@ -531,14 +531,14 @@ Mroonga built by you.</p>
 <h3><span class="section-number">9.1.2.1. </span>Run the specified test only<a class="headerlink" href="#run-the-specified-test-only" title="Link to this heading">#</a></h3>
 <p>When you invoke <code class="docutils literal notranslate"><span class="pre">run-sql-test.sh</span></code> without any option, all tests under <code class="docutils literal notranslate"><span class="pre">mysql-test/mroonga</span></code> will be invoked.</p>
 <p>So if you want to run certain tests only, you can specify the test:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>../mroonga/test/run-sql-test.sh<span class="w"> </span>../mroonga/mysql-test/mroonga/storage/t/truncate.test
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>../mroonga/test/run-sql-test.sh<span class="w"> </span>../mroonga/mysql-test/mroonga/storage/truncate.test
 </pre></div>
 </div>
 </section>
 <section id="see-the-trace">
 <h3><span class="section-number">9.1.2.2. </span>See the trace<a class="headerlink" href="#see-the-trace" title="Link to this heading">#</a></h3>
 <p>When you run tests by adding <code class="docutils literal notranslate"><span class="pre">--debug</span></code> option like the following, function calls information is recorded:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>../mroonga/test/run-sql-test.sh<span class="w"> </span>--debug<span class="w"> </span>../mroonga/mysql-test/mroonga/storage/t/truncate.test
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>../mroonga/test/run-sql-test.sh<span class="w"> </span>--debug<span class="w"> </span>../mroonga/mysql-test/mroonga/storage/truncate.test
 </pre></div>
 </div>
 <p>This information is stored in <code class="docutils literal notranslate"><span class="pre">${MySQL's</span> <span class="pre">build</span> <span class="pre">directory}/mysql-test/var/log/mysqld.1.trace</span></code>.</p>
@@ -547,7 +547,7 @@ Mroonga built by you.</p>
 <section id="invoking-gdb">
 <h3><span class="section-number">9.1.2.3. </span>Invoking GDB<a class="headerlink" href="#invoking-gdb" title="Link to this heading">#</a></h3>
 <p>By adding <code class="docutils literal notranslate"><span class="pre">--manual-gdb</span></code> option, you can debug with GDB when you run tests:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>../mroonga/test/run-sql-test.sh<span class="w"> </span>--manual-gdb<span class="w"> </span>../mroonga/mysql-test/mroonga/storage/t/truncate.test
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>../mroonga/test/run-sql-test.sh<span class="w"> </span>--manual-gdb<span class="w"> </span>../mroonga/mysql-test/mroonga/storage/truncate.test
 </pre></div>
 </div>
 <p>You need to run <code class="docutils literal notranslate"><span class="pre">gdb</span></code> in other terminal for this. The command line to run <code class="docutils literal notranslate"><span class="pre">gdb</span></code> will be showed by <code class="docutils literal notranslate"><span class="pre">run-sql-test.sh</span></code>.</p>

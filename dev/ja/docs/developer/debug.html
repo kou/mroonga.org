@@ -530,14 +530,14 @@
 <h3><span class="section-number">9.1.2.1. </span>指定したテストを実行する<a class="headerlink" href="#run-the-specified-test-only" title="Link to this heading">#</a></h3>
 <p>何もオプションを渡さずに<code class="docutils literal notranslate"><span class="pre">run-sql-test.sh</span></code>を実行すると<code class="docutils literal notranslate"><span class="pre">mysql-test/mroonga</span></code>以下にある全てのテスト（<code class="docutils literal notranslate"><span class="pre">*.test</span></code>）が実行されてしまいます。</p>
 <p>特定のテストだけを実行したい、という場合は次のようにしてテストを指定します。</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>../mroonga/test/run-sql-test.sh<span class="w"> </span>../mroonga/mysql-test/mroonga/storage/t/truncate.test
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>../mroonga/test/run-sql-test.sh<span class="w"> </span>../mroonga/mysql-test/mroonga/storage/truncate.test
 </pre></div>
 </div>
 </section>
 <section id="see-the-trace">
 <h3><span class="section-number">9.1.2.2. </span>トレースを見る<a class="headerlink" href="#see-the-trace" title="Link to this heading">#</a></h3>
 <p>次のようにして<code class="docutils literal notranslate"><span class="pre">--debug</span></code>オプションをつけてテストを実行すると、関数の呼び出しなどが記録されます。</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>../mroonga/test/run-sql-test.sh<span class="w"> </span>--debug<span class="w"> </span>../mroonga/mysql-test/mroonga/storage/t/truncate.test
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>../mroonga/test/run-sql-test.sh<span class="w"> </span>--debug<span class="w"> </span>../mroonga/mysql-test/mroonga/storage/truncate.test
 </pre></div>
 </div>
 <p>この呼び出しは<code class="docutils literal notranslate"><span class="pre">${MySQLのビルドディレクトリ}/mysql-test/var/log/mysqld.1.trace</span></code>に格納されます。</p>
@@ -546,7 +546,7 @@
 <section id="invoking-gdb">
 <h3><span class="section-number">9.1.2.3. </span>GDB を立ち上げる<a class="headerlink" href="#invoking-gdb" title="Link to this heading">#</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">--manual-gdb</span></code>オプションを指定することで、テストを実行する際にGDBを用いてデバッグをできます。</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>../mroonga/test/run-sql-test.sh<span class="w"> </span>--manual-gdb<span class="w"> </span>../mroonga/mysql-test/mroonga/storage/t/truncate.test
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>../mroonga/test/run-sql-test.sh<span class="w"> </span>--manual-gdb<span class="w"> </span>../mroonga/mysql-test/mroonga/storage/truncate.test
 </pre></div>
 </div>
 <p>このために別のターミナルで<code class="docutils literal notranslate"><span class="pre">gdb</span></code>を実行する必要があります。<code class="docutils literal notranslate"><span class="pre">gdb</span></code>を実行するためのコマンドラインは<code class="docutils literal notranslate"><span class="pre">run-sql-test.sh</span></code>が表示します。</p>
